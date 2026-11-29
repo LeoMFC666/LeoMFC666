@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace NoVoteDeath.Core.GhostHunt
+namespace CacaAoFantasma.Core.GhostHunt
 {
     public enum GhostAbility : byte { Speak = 0, Flicker = 1, Sabotage = 2, Doors = 3, MarkBody = 4, Haunt = 5 }
 

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace NoVoteDeath.Core.GhostHunt
+namespace CacaAoFantasma.Core.GhostHunt
 {
     /// <summary>Destinatário candidato, como o host o vê.</summary>
     public readonly struct RecipientInfo

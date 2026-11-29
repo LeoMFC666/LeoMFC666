@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using Hazel;
 using InnerNet;
-using NoVoteDeath.Core.GhostHunt;
+using CacaAoFantasma.Core.GhostHunt;
 using UnityEngine;
 
-namespace NoVoteDeath.GhostHunt
+namespace CacaAoFantasma.GhostHunt
 {
     /// <summary>
     /// Lado do HOST: sorteia a função, valida TODO pedido do fantasma (GhostHuntState + regras) e executa.
@@ -55,7 +55,7 @@ namespace NoVoteDeath.GhostHunt
                 var pc = PlayerById(id);
                 var data = GhostLocal.AssignData.FromConfig();
                 GhostNet.SendTo(pc, GhostRpc.Assign, data.Write, () => GhostLocal.OnAssign(data));
-                NoVoteDeathPlugin.Logger.LogInfo($"Caça ao Fantasma: {pc?.Data?.PlayerName} ({id}).");
+                CacaAoFantasmaPlugin.Logger.LogInfo($"Caça ao Fantasma: {pc?.Data?.PlayerName} ({id}).");
             }
         }
 
@@ -183,7 +183,7 @@ namespace NoVoteDeath.GhostHunt
             ok = res.Censored
                 ? "Mensagem entregue com os nomes dos impostores trocados por \"*\". Você citou 2+ impostores: habilidades BLOQUEADAS."
                 : $"Mensagem entregue a {target.Data.PlayerName}.";
-            NoVoteDeathPlugin.Logger.LogInfo($"Mensagem espiritual {sender.PlayerId} → {recipientId} (impostores citados: {res.ImpostorsNamed}).");
+            CacaAoFantasmaPlugin.Logger.LogInfo($"Mensagem espiritual {sender.PlayerId} → {recipientId} (impostores citados: {res.ImpostorsNamed}).");
             return GhostReject.None;
         }
 

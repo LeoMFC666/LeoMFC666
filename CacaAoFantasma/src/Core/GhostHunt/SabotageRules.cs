@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace NoVoteDeath.Core.GhostHunt
+namespace CacaAoFantasma.Core.GhostHunt
 {
     /// <summary>Uma sabotagem que o fantasma pode pedir. Ids = valores de SystemTypes (conferidos no interop do jogo).</summary>
     public readonly struct SabotageOption

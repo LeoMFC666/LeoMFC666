@@ -1,10 +1,10 @@
 using System;
 using HarmonyLib;
 using InnerNet;
-using NoVoteDeath.Core.GhostHunt;
+using CacaAoFantasma.Core.GhostHunt;
 using UnityEngine;
 
-namespace NoVoteDeath.GhostHunt
+namespace CacaAoFantasma.GhostHunt
 {
     /// <summary>Boas-vindas e etiqueta do criador.</summary>
     internal static class Social
@@ -28,7 +28,7 @@ namespace NoVoteDeath.GhostHunt
                 foreach (var id in Welcome.DueGreetings(now, 3.0, GhostNet.IsModded, IsReady))
                 {
                     try { GhostNet.SendVanillaChatTo(id, WelcomeTracker.Text); }
-                    catch (Exception e) { NoVoteDeathPlugin.Logger.LogError($"Boas-vindas para {id}: {e.Message}"); }
+                    catch (Exception e) { CacaAoFantasmaPlugin.Logger.LogError($"Boas-vindas para {id}: {e.Message}"); }
                 }
             }
         }
@@ -70,7 +70,7 @@ namespace NoVoteDeath.GhostHunt
                 Social.Tick(__instance, now);
                 Social.TickCreator();
             }
-            catch (Exception e) { NoVoteDeathPlugin.Logger.LogError($"Caça ao Fantasma (Update): {e}"); }
+            catch (Exception e) { CacaAoFantasmaPlugin.Logger.LogError($"Caça ao Fantasma (Update): {e}"); }
         }
     }
 

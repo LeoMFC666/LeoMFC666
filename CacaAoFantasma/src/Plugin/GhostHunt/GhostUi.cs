@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using HarmonyLib;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
-using NoVoteDeath.Core.GhostHunt;
+using CacaAoFantasma.Core.GhostHunt;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-namespace NoVoteDeath.GhostHunt
+namespace CacaAoFantasma.GhostHunt
 {
     /// <summary>
     /// Ícones dos botões. Padrão: PNGs embutidos na DLL (FALAR e PISCAR LUZ = imagens fornecidas pelo ZAPZYN).
@@ -29,7 +29,7 @@ namespace NoVoteDeath.GhostHunt
                 if (File.Exists(file)) bytes = File.ReadAllBytes(file);
                 else
                 {
-                    using var st = typeof(Sprites).Assembly.GetManifestResourceStream("NoVoteDeath.Resources." + name + ".png");
+                    using var st = typeof(Sprites).Assembly.GetManifestResourceStream("CacaAoFantasma.Resources." + name + ".png");
                     if (st == null) return null;
                     using var ms = new MemoryStream();
                     st.CopyTo(ms);
@@ -43,7 +43,7 @@ namespace NoVoteDeath.GhostHunt
                 Cache[name] = s;
                 return s;
             }
-            catch (Exception e) { NoVoteDeathPlugin.Logger.LogError($"Ícone {name}: {e.Message}"); return null; }
+            catch (Exception e) { CacaAoFantasmaPlugin.Logger.LogError($"Ícone {name}: {e.Message}"); return null; }
         }
     }
 
@@ -73,7 +73,7 @@ namespace NoVoteDeath.GhostHunt
             foreach (var tt in b.GetComponentsInChildren<TextTranslatorTMP>(true)) UnityEngine.Object.Destroy(tt);
             var pb = b.GetComponent<PassiveButton>();
             pb.OnClick = new Button.ButtonClickedEvent();
-            pb.OnClick.AddListener((UnityAction)(Action)(() => { try { onClick(); } catch (Exception e) { NoVoteDeathPlugin.Logger.LogError(e); } }));
+            pb.OnClick.AddListener((UnityAction)(Action)(() => { try { onClick(); } catch (Exception e) { CacaAoFantasmaPlugin.Logger.LogError(e); } }));
             var sprite = Sprites.Get(icon);
             if (sprite != null) b.graphic.sprite = sprite;
             b.OverrideText(label);
@@ -186,7 +186,7 @@ namespace NoVoteDeath.GhostHunt
             catch (Exception e)
             {
                 _menu = null;
-                NoVoteDeathPlugin.Logger.LogError($"Seleção de jogador: {e}");
+                CacaAoFantasmaPlugin.Logger.LogError($"Seleção de jogador: {e}");
                 GhostLocal.Notify("Não foi possível abrir a seleção de jogador.");
             }
         }

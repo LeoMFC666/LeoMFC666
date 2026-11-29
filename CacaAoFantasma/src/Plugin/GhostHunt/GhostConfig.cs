@@ -1,9 +1,9 @@
 using BepInEx.Configuration;
 
-namespace NoVoteDeath.GhostHunt
+namespace CacaAoFantasma.GhostHunt
 {
     /// <summary>
-    /// Configurações do Caça ao Fantasma (mesmo arquivo do BepInEx: dev.novotedeath.mod.cfg).
+    /// Configurações do Caça ao Fantasma (arquivo do BepInEx: dev.zapzyn.cacaaofantasma.cfg).
     /// As regras e recargas valem as do ANFITRIÃO: ele as envia para o fantasma quando sorteia a função.
     /// </summary>
     internal static class GhostConfig

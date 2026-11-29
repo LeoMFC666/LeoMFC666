@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace NoVoteDeath.Core.GhostHunt
+namespace CacaAoFantasma.Core.GhostHunt
 {
     /// <summary>Um nome de jogador conhecido pelo host (id + nome exibido).</summary>
     public readonly struct NamedPlayer

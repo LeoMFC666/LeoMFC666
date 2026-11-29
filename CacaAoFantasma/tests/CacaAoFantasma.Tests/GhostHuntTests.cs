@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using NoVoteDeath.Core.GhostHunt;
+using CacaAoFantasma.Core.GhostHunt;
 using Xunit;
 
-namespace NoVoteDeath.Tests
+namespace CacaAoFantasma.Tests
 {
     public class NameMatcherTests
     {

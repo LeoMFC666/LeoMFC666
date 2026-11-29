@@ -4,7 +4,7 @@ using HarmonyLib;
 using Hazel;
 using InnerNet;
 
-namespace NoVoteDeath.GhostHunt
+namespace CacaAoFantasma.GhostHunt
 {
     /// <summary>
     /// IDs das RPCs do mod (fora da faixa do jogo: RpcCalls vai até 67 no GameLibs 2026.9.29).
@@ -64,7 +64,7 @@ namespace NoVoteDeath.GhostHunt
             _handshakeTries++;
             _nextHandshake = now + 2f;
             var w = Start(GhostRpc.Handshake, c.HostId);
-            w.Write(NoVoteDeathPlugin.Version);
+            w.Write(CacaAoFantasmaPlugin.Version);
             Finish(w);
         }
 
@@ -108,18 +108,18 @@ namespace NoVoteDeath.GhostHunt
                     if (!c.AmHost) return;
                     _modded[sender.OwnerId] = r.ReadString();
                     var ack = Start(GhostRpc.HandshakeAck, sender.OwnerId);
-                    ack.Write(NoVoteDeathPlugin.Version);
+                    ack.Write(CacaAoFantasmaPlugin.Version);
                     Finish(ack);
                     return;
                 case GhostRpc.HandshakeAck:
-                    if (fromHost) { HostHasMod = true; NoVoteDeathPlugin.Logger.LogInfo($"Host tem o mod (v{r.ReadString()})."); }
+                    if (fromHost) { HostHasMod = true; CacaAoFantasmaPlugin.Logger.LogInfo($"Host tem o mod (v{r.ReadString()})."); }
                     return;
                 case GhostRpc.Request:
                     if (c.AmHost) GhostHost.HandleRequest(sender, r);
                     return;
             }
             // Daqui para baixo: só aceita mensagens vindas do host.
-            if (!fromHost) { NoVoteDeathPlugin.Logger.LogWarning($"RPC {id} ignorada: não veio do host."); return; }
+            if (!fromHost) { CacaAoFantasmaPlugin.Logger.LogWarning($"RPC {id} ignorada: não veio do host."); return; }
             switch (id)
             {
                 case GhostRpc.Assign: GhostLocal.OnAssign(GhostLocal.AssignData.Read(r)); break;
@@ -151,7 +151,7 @@ namespace NoVoteDeath.GhostHunt
         {
             if (callId < GhostNet.First || callId > GhostNet.Last) return true;
             try { GhostNet.Dispatch(__instance, (GhostRpc)callId, reader); }
-            catch (Exception e) { NoVoteDeathPlugin.Logger.LogError($"RPC {callId}: {e}"); }
+            catch (Exception e) { CacaAoFantasmaPlugin.Logger.LogError($"RPC {callId}: {e}"); }
             return false;
         }
     }

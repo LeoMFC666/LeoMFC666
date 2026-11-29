@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using Hazel;
-using NoVoteDeath.Core.GhostHunt;
+using CacaAoFantasma.Core.GhostHunt;
 using UnityEngine;
 
-namespace NoVoteDeath.GhostHunt
+namespace CacaAoFantasma.GhostHunt
 {
     /// <summary>
     /// Lado do CLIENTE (inclusive o host como jogador): o que este jogador sabe da própria função, efeitos recebidos
@@ -94,7 +94,7 @@ namespace NoVoteDeath.GhostHunt
         {
             var hud = HudManager.Instance;
             if (hud != null && hud.Notifier != null) hud.Notifier.AddDisconnectMessage(text);
-            NoVoteDeathPlugin.Logger.LogInfo("[Caça ao Fantasma] " + text);
+            CacaAoFantasmaPlugin.Logger.LogInfo("[Caça ao Fantasma] " + text);
         }
 
         // ---------- pedidos ao host ----------

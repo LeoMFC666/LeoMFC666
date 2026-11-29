@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace NoVoteDeath.Core.GhostHunt
+namespace CacaAoFantasma.Core.GhostHunt
 {
     /// <summary>
     /// Mensagem de boas-vindas sem duplicar:

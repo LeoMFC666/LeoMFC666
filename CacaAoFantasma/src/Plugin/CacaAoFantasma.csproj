@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    CAÇA AO FANTASMA (criado por ZAPZYN) — mod BepInEx IL2CPP independente para Among Us.
+    Alvo: FusionCore (Android) 0.045, que embarca o "BepInEx Fusion" 6.0.0-fusion.621 (Il2CppInterop 1.5.2, HarmonyX 2.16)
+    e roda em .NET 10. Compilado contra essas DLLs (build/fetch-fusioncore.sh) e contra o interop do
+    AmongUs.GameLibs.Android 2026.9.29 gerado pelo mesmo Il2CppInterop (build/gen-interop.sh).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>CacaAoFantasma</AssemblyName>
+    <RootNamespace>CacaAoFantasma</RootNamespace>
+    <Version>1.0.0</Version>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <FusionCoreDir Condition="'$(FusionCoreDir)' == ''">$(MSBuildThisFileDirectory)../../.fusioncore</FusionCoreDir>
+    <FusionCoreBepInEx>$(FusionCoreDir)/BepInEx/core</FusionCoreBepInEx>
+    <FusionCoreInterop>$(FusionCoreDir)/interop</FusionCoreInterop>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(FusionCoreBepInEx)/BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(FusionCoreBepInEx)/BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(FusionCoreBepInEx)/BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="$(FusionCoreBepInEx)/0Harmony.dll" Private="false" />
+    <Reference Include="$(FusionCoreBepInEx)/Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(FusionCoreBepInEx)/Il2CppInterop.Common.dll" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="$(FusionCoreInterop)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(FusionCoreInterop)/Hazel.dll" Private="false" />
+    <Reference Include="$(FusionCoreInterop)/Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="$(FusionCoreInterop)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(FusionCoreInterop)/Il2CppSystem.dll" Private="false" />
+    <Reference Include="$(FusionCoreInterop)/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="$(FusionCoreInterop)/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(FusionCoreInterop)/UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="$(FusionCoreInterop)/UnityEngine.Physics2DModule.dll" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Core\MonoModHome.cs" Link="Core\MonoModHome.cs" />
+    <Compile Include="..\Core\GhostHunt\*.cs" LinkBase="Core\GhostHunt" />
+  </ItemGroup>
+
+  <!-- Ícones dos botões (FALAR e PISCAR LUZ = imagens enviadas pelo ZAPZYN) -->
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\*.png" LogicalName="CacaAoFantasma.Resources.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

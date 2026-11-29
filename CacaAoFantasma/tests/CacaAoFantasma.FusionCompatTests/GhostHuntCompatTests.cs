@@ -4,7 +4,7 @@ using System.Linq;
 using System.Reflection;
 using Xunit;
 
-namespace NoVoteDeath.FusionCompatTests
+namespace CacaAoFantasma.FusionCompatTests
 {
     /// <summary>
     /// Caça ao Fantasma: confere, contra o interop REAL do Among Us (gerado pelo Il2CppInterop do FusionCore) e contra
@@ -19,12 +19,12 @@ namespace NoVoteDeath.FusionCompatTests
 
         public static IEnumerable<object[]> Patches() => new[]
         {
-            "NoVoteDeath.GhostHunt.HandleRpcPatch", "NoVoteDeath.GhostHunt.LightRadiusPatch", "NoVoteDeath.GhostHunt.PickerBeginPatch",
-            "NoVoteDeath.GhostHunt.SpiritChatSendPatch", "NoVoteDeath.GhostHunt.HudUpdatePatch", "NoVoteDeath.GhostHunt.GameJoinedPatch",
-            "NoVoteDeath.GhostHunt.PlayerJoinedPatch", "NoVoteDeath.GhostHunt.PlayerLeftPatch", "NoVoteDeath.GhostHunt.WelcomeDedupePatch",
+            "CacaAoFantasma.GhostHunt.HandleRpcPatch", "CacaAoFantasma.GhostHunt.LightRadiusPatch", "CacaAoFantasma.GhostHunt.PickerBeginPatch",
+            "CacaAoFantasma.GhostHunt.SpiritChatSendPatch", "CacaAoFantasma.GhostHunt.HudUpdatePatch", "CacaAoFantasma.GhostHunt.GameJoinedPatch",
+            "CacaAoFantasma.GhostHunt.PlayerJoinedPatch", "CacaAoFantasma.GhostHunt.PlayerLeftPatch", "CacaAoFantasma.GhostHunt.WelcomeDedupePatch",
         }.Select(s => new object[] { s });
 
-        /// Mesmo critério do teste do NoVoteDeath, para Prefix e Postfix: 1 sobrecarga no alvo (na classe ou na base
+        /// Mesmo critério do teste do CacaAoFantasma, para Prefix e Postfix: 1 sobrecarga no alvo (na classe ou na base
         /// mais próxima que declara o método), parâmetros injetados com nome e tipo iguais ao original, __result do tipo de retorno.
         [Theory, MemberData(nameof(Patches))]
         public void AlvoDoHarmony_ExisteEParametrosBatem(string patchClass)
@@ -61,7 +61,7 @@ namespace NoVoteDeath.FusionCompatTests
         public void RpcsDoMod_NaoColidemComAsDoJogo()
         {
             var game = _f.D("RpcCalls").GetFields(BindingFlags.Public | BindingFlags.Static).Select(f => Convert.ToInt32(f.GetRawConstantValue())).ToHashSet();
-            var mod = _f.Plugin.GetType("NoVoteDeath.GhostHunt.GhostRpc", true)!.GetFields(BindingFlags.Public | BindingFlags.Static)
+            var mod = _f.Plugin.GetType("CacaAoFantasma.GhostHunt.GhostRpc", true)!.GetFields(BindingFlags.Public | BindingFlags.Static)
                 .Select(f => Convert.ToInt32(f.GetRawConstantValue())).ToList();
             Assert.Equal(10, mod.Count);
             Assert.Empty(mod.Intersect(game));
@@ -83,7 +83,7 @@ namespace NoVoteDeath.FusionCompatTests
         {
             var res = _f.Plugin.GetManifestResourceNames();
             foreach (var n in new[] { "falar", "piscar_luz", "sabotar", "portas", "sinalizar", "assombrar" })
-                Assert.Contains($"NoVoteDeath.Resources.{n}.png", res);
+                Assert.Contains($"CacaAoFantasma.Resources.{n}.png", res);
         }
 
         [Theory]
@@ -96,10 +96,10 @@ namespace NoVoteDeath.FusionCompatTests
         }
 
         [Fact]
-        public void Versao_1_3_0()
+        public void Versao_1_0_0()
         {
-            var plugin = _f.Plugin.GetType("NoVoteDeath.NoVoteDeathPlugin", true)!;
-            Assert.Equal("1.3.0", plugin.GetField("Version")!.GetRawConstantValue());
+            var plugin = _f.Plugin.GetType("CacaAoFantasma.CacaAoFantasmaPlugin", true)!;
+            Assert.Equal("1.0.0", plugin.GetField("Version")!.GetRawConstantValue());
         }
     }
 }

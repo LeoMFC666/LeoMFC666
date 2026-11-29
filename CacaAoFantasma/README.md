@@ -1,7 +1,7 @@
 # CAÇA AO FANTASMA 👻 — criado por ZAPZYN
 
-Função nova dentro do mesmo mod (`NoVoteDeath.dll` v1.3.0). O **NO VOTE = DEATH continua igual**: nenhuma linha
-de `MeetingPatches.cs`, `Eliminator.cs` ou `src/Core/*.cs` dele mudou; os 69 testes dele continuam passando.
+Mod **independente** para Among Us: `CacaAoFantasma.dll` v1.0.0 (plugin BepInEx IL2CPP, id `dev.zapzyn.cacaaofantasma`).
+Não depende de nenhum outro mod e não inclui nenhum outro mod. Alvo: **FusionCore (Android) 0.045**.
 
 ## Como funciona
 - No começo da partida o **anfitrião** sorteia o Caça ao Fantasma entre os **tripulantes que têm o mod**
@@ -54,7 +54,6 @@ O mod não desliga nem contorna o anti-cheat da Innersloth e não esconde nada. 
 | Recurso | Sem o mod, na mesma sala |
 |---|---|
 | Entrar e jogar normalmente | Sim (o mod não muda a partida de quem não tem) |
-| NO VOTE = DEATH | Sim, basta o **anfitrião** ter o mod (como antes) |
 | Boas-vindas | Sim, pelo chat normal (enviado pelo anfitrião) |
 | Ser o Caça ao Fantasma | **Não** (não teria os botões; o sorteio só considera quem tem o mod) |
 | Receber mensagem espiritual | Sim, pelo chat normal, privado, **se o anfitrião estiver vivo**; senão o envio é recusado e não é gasto |
@@ -70,11 +69,12 @@ desconexões, teste num servidor próprio/privado.
 ## O que foi verificado aqui e o que NÃO foi
 Verificado (automático, `build/build.sh`):
 - Compila contra o BepInEx do FusionCore 0.045 e o interop do Among Us Android 2026.9.29 — **0 erros, 0 avisos**.
-- 116 testes de lógica × 2 runtimes: detecção de nomes, censura/bloqueio, 1 envio, duplicatas, recargas, bloqueio
+- 80 testes de lógica × 2 runtimes: detecção de nomes, censura/bloqueio, 1 envio, duplicatas, recargas, bloqueio
   permanente, nonce, sabotagens por mapa, sorteio só entre quem tem mod, boas-vindas sem duplicar (com/sem mod), criador.
-- 45 testes contra as DLLs reais: todos os 12 patches do Harmony (alvo existe, 1 sobrecarga, nomes/tipos dos
+- 38 testes contra as DLLs reais: todos os 9 patches do Harmony (alvo existe, 1 sobrecarga, nomes/tipos dos
   parâmetros), IDs das RPCs não colidem com as do jogo, valores de `SystemTypes`, métodos do jogo usados, ícones
-  embutidos. Conferi que o teste reprova quando um parâmetro está errado.
+  embutidos, versões de BepInEx/Il2CppInterop/HarmonyX/.NET iguais às do FusionCore, e a correção do Harmony/MonoMod no
+  Android rodando o `AndroidSystem` real do MonoMod. Conferi que o teste reprova quando um parâmetro está errado.
 
 **Não verificado — depende de teste no celular** (não há Among Us/Android aqui):
 - Os botões aparecerem e ficarem bem posicionados; a janela de seleção (o menu do Metamorfo sendo aberto por um
@@ -94,6 +94,13 @@ Verificado (automático, `build/build.sh`):
 7. SABOTAR → só aparecem sabotagens do mapa; com uma ativa, a 2ª é recusada.
 8. Envie o `LogOutput.log` se algo falhar (procure por `Caça ao Fantasma`).
 
+## Compilar
+`build/build.sh` (precisa de .NET SDK 10 e runtime 6; acesso a nuget.org, nuget.bepinex.dev e raw.githubusercontent.com).
+Baixa o BepInEx do FusionCore, gera o interop do jogo, roda os testes, compila e copia para `dist/CacaAoFantasma.dll`.
+
+## Instalar
+Ver `dist/INSTALL.md`.
+
 ## Trocar os ícones
 FALAR e PISCAR LUZ usam as imagens que você enviou; SABOTAR, PORTAS, SINALIZAR e ASSOMBRAR são provisórios.
 Para trocar sem recompilar, coloque PNGs com fundo transparente em
@@ -102,4 +109,5 @@ Para trocar sem recompilar, coloque PNGs com fundo transparente em
 
 ## Código
 `src/Core/GhostHunt/` (lógica pura, testada) · `src/Plugin/GhostHunt/` (jogo: rede, host, cliente, interface, ganchos)
-· `src/Plugin/Resources/` (ícones) · `tests/NoVoteDeath.Tests/GhostHuntTests.cs` · `tests/NoVoteDeath.FusionCompatTests/GhostHuntCompatTests.cs`.
+· `src/Plugin/CacaAoFantasmaPlugin.cs` · `src/Plugin/MonoModAndroidFix.cs` + `src/Core/MonoModHome.cs` (correção do
+Harmony/MonoMod no Android: `/data/.cache` sem permissão) · `src/Plugin/Resources/` (ícones) · `tests/` · `build/`.
