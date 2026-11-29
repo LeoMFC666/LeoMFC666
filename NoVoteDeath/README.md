@@ -1,4 +1,8 @@
-# NO VOTE = DEATH — "Vote ou seja eliminado!"
+# NO VOTE = DEATH — "Vote ou seja eliminado!" + CAÇA AO FANTASMA 👻
+
+> **v1.3.0:** nova função **Caça ao Fantasma** (criada por **ZAPZYN**) — botões FALAR, PISCAR LUZ, SABOTAR, PORTAS,
+> SINALIZAR e ASSOMBRAR, mensagem de boas-vindas e etiqueta do criador. Detalhes, compatibilidade com quem não tem o
+> mod e roteiro de teste: **[CACA_AO_FANTASMA.md](CACA_AO_FANTASMA.md)**. O NO VOTE = DEATH abaixo continua igual.
 
 Mod BepInEx IL2CPP para Among Us, alvo: **FusionCore (Android)** — também segue sendo um plugin BepInEx comum.
 

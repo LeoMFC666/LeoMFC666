@@ -16,7 +16,7 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
     <LangVersion>latest</LangVersion>
     <AssemblyName>NoVoteDeath</AssemblyName>
-    <Version>1.2.1</Version>
+    <Version>1.3.0</Version>
     <ImplicitUsings>disable</ImplicitUsings>
     <!-- As DLLs do jogo/BepInEx já existem no aparelho: nada além de NoVoteDeath.dll vai para a saída. -->
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
@@ -45,6 +45,8 @@
     <Reference Include="$(FusionCoreInterop)/Il2CppSystem.dll" Private="false" />
     <Reference Include="$(FusionCoreInterop)/UnityEngine.UI.dll" Private="false" />
     <Reference Include="$(FusionCoreInterop)/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(FusionCoreInterop)/UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="$(FusionCoreInterop)/UnityEngine.Physics2DModule.dll" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
@@ -52,5 +54,12 @@
     <Compile Include="..\Core\MeetingSession.cs" Link="Core\MeetingSession.cs" />
     <Compile Include="..\Core\TimerTextBuilder.cs" Link="Core\TimerTextBuilder.cs" />
     <Compile Include="..\Core\MonoModHome.cs" Link="Core\MonoModHome.cs" />
+    <!-- Caça ao Fantasma: lógica pura (testada em tests/NoVoteDeath.Tests) -->
+    <Compile Include="..\Core\GhostHunt\*.cs" LinkBase="Core\GhostHunt" />
+  </ItemGroup>
+
+  <!-- Ícones dos botões (FALAR e PISCAR LUZ = imagens enviadas pelo ZAPZYN) -->
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\*.png" LogicalName="NoVoteDeath.Resources.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

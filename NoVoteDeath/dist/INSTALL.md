@@ -1,6 +1,6 @@
 # Instalação — FusionCore (Android)
 
-NO VOTE = DEATH v1.2.1 · plugin BepInEx · compilado para o **BepInEx Fusion 6.0.0-fusion.621** que o FusionCore 0.045 traz.
+NO VOTE = DEATH + Caça ao Fantasma v1.3.0 · plugin BepInEx · compilado para o **BepInEx Fusion 6.0.0-fusion.621** que o FusionCore 0.045 traz.
 
 ## O que é confirmado (fontes)
 - FusionCore é "só um carregador de mods": não tem loja; você coloca as DLLs nos seus próprios arquivos
@@ -21,7 +21,7 @@ NO VOTE = DEATH v1.2.1 · plugin BepInEx · compilado para o **BepInEx Fusion 6.
 4. (Opcional) Copie `dev.novotedeath.mod.cfg` (tempo de votação padrão: 25 s) para:
    `/storage/emulated/0/FusionCore/com.innersloth.spacemafia/BepInEx/config/`
    (sem ele, o arquivo é criado com os valores padrão na primeira execução).
-5. Abra o Among Us pelo FusionCore. No log do BepInEx deve aparecer `NO VOTE = DEATH v1.2.1 carregado.`
+5. Abra o Among Us pelo FusionCore. No log do BepInEx deve aparecer `NO VOTE = DEATH v1.3.0 carregado.`
 6. O **anfitrião** precisa ter o mod. Use tempo de votação > 0 na sala.
 
 ## Como verificar que carregou
@@ -29,7 +29,7 @@ Arquivo: `/storage/emulated/0/FusionCore/com.innersloth.spacemafia/BepInEx/LogOu
 Procure, nesta ordem:
 1. `[Info   :NO VOTE = DEATH] [MonoMod/Android] '/data/.cache' inutilizável; usando /data/user/0/<pacote>/.../monomod-home/.cache`
    — a correção agiu. (Se aparecer `HOME atual serve: ...`, o ambiente já estava bom e nada foi mudado.)
-2. `[Info   :NO VOTE = DEATH] NO VOTE = DEATH v1.2.1 carregado.` — os 3 patches do Harmony foram aplicados.
+2. `[Info   :NO VOTE = DEATH] NO VOTE = DEATH v1.3.0 carregado.` — os patches do Harmony (3 do NO VOTE = DEATH + 9 do Caça ao Fantasma) foram aplicados.
 3. **Não** deve haver `UnauthorizedAccessException`, `'/data/.cache'` nem `AndroidSystem..ctor` no log.
 4. No jogo: numa reunião com tempo de votação, o contador mostra a etiqueta vermelha **NO VOTE = DEATH**, e nos últimos 10 s
    aparece "Vote ou seja eliminado!" para quem ainda não votou.
@@ -42,3 +42,10 @@ depende de onde o FusionCore extraiu o runtime). Se outro mod que usa Harmony ca
 - Logs/crash: o FusionCore salva crash logs na pasta `FusionCore` (release 0.0.2); o log do BepInEx fica em `BepInEx/LogOutput.log`.
 - Versão do jogo diferente de 2026.9.29 → recompile (ver README, "Limitações").
 - Android 16: issue aberta [#24](https://github.com/All-Of-Us-Mods/FusionCore/issues/24) — o jogo fecha mesmo sem mods.
+
+## Caça ao Fantasma (v1.3.0)
+- A mesma `NoVoteDeath.dll` traz a função nova; não há outro arquivo para instalar.
+- O **anfitrião** precisa do mod. Só quem tem o mod pode ser sorteado Caça ao Fantasma.
+- No log deve aparecer também `Caça ao Fantasma carregado — criado por ZAPZYN.`
+- Opcional: ícones próprios em `/storage/emulated/0/FusionCore/com.innersloth.spacemafia/BepInEx/config/CacaAoFantasma/`.
+- Regras, compatibilidade e roteiro de teste: `CACA_AO_FANTASMA.md`.
