@@ -361,3 +361,100 @@ namespace CacaAoFantasma.Tests
         }
     }
 }
+
+namespace CacaAoFantasma.Tests
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using CacaAoFantasma.Core.GhostHunt;
+    using Xunit;
+
+    public class GhostSettingsTests
+    {
+        [Fact]
+        public void Quantidade_VaiDe0A15()
+        {
+            var d = GhostSettings.Def(GhostSettingId.Count);
+            Assert.Equal(0, d.Min); Assert.Equal(15, d.Max);
+            float v = 0; for (int i = 0; i < 40; i++) v = d.Next(v, +1);
+            Assert.Equal(15, v);                         // + não passa de 15
+            Assert.False(d.CanIncrease(15));
+            for (int i = 0; i < 40; i++) v = d.Next(v, -1);
+            Assert.Equal(0, v);
+            Assert.Equal(15, d.Clamp(99));
+        }
+
+        [Fact]
+        public void TodosOsTempos_NoMaximo35s_PassoDe2e5()
+        {
+            foreach (var d in GhostSettings.All.Where(x => x.Kind == SettingKind.Seconds))
+            {
+                Assert.Equal(35f, d.Max);
+                Assert.Equal(2.5f, d.Step);
+                Assert.Equal(35f, d.Clamp(300));          // config antiga com 45 s / 300 s vira 35 s
+                float v = d.Min; for (int i = 0; i < 50; i++) v = d.Next(v, +1);
+                Assert.Equal(35f, v);
+                Assert.InRange(d.Default, d.Min, d.Max);
+                Assert.Equal(d.Default, d.Clamp(d.Default));
+            }
+        }
+
+        [Fact]
+        public void Chance_DeDezEmDez()
+        {
+            var d = GhostSettings.Def(GhostSettingId.Chance);
+            Assert.Equal(60, d.Next(50, +1));
+            Assert.Equal(100, d.Next(100, +1));
+            Assert.Equal("60%", d.Format(60));
+        }
+
+        [Fact]
+        public void Formatos()
+        {
+            Assert.Equal("17.5s", GhostSettings.Def(GhostSettingId.FlickerCooldown).Format(17.5f));
+            Assert.Equal("35s", GhostSettings.Def(GhostSettingId.FlickerCooldown).Format(35f));
+            Assert.Equal("15", GhostSettings.Def(GhostSettingId.Count).Format(15));
+            Assert.Equal("Sim", GhostSettings.Def(GhostSettingId.AllowSabotage).Format(1));
+            Assert.Equal(0f, GhostSettings.Def(GhostSettingId.AllowSabotage).Next(1, +1));
+        }
+
+        [Fact]
+        public void OrdemDaLista_BateComOsIds() // a sincronização host → cliente envia na ordem de All
+        {
+            for (int i = 0; i < GhostSettings.All.Length; i++) Assert.Equal(i, (int)GhostSettings.All[i].Id);
+        }
+    }
+
+    public class QuantidadeNaPartidaTests
+    {
+        private static List<byte> Ids(int n) => Enumerable.Range(0, n).Select(i => (byte)i).ToList();
+
+        [Theory]
+        [InlineData(15, 15, 15)]   // 15 escolhidos, 15 candidatos → 15 fantasmas
+        [InlineData(15, 14, 14)]   // sala cheia (15) com 1 impostor: no máximo 14 tripulantes
+        [InlineData(15, 12, 12)]   // 3 impostores
+        [InlineData(5, 14, 5)]
+        [InlineData(1, 14, 1)]
+        [InlineData(0, 14, 0)]     // 0 = função desligada
+        [InlineData(20, 30, 15)]   // nunca passa de 15
+        public void ChanceCem_SaiExatamenteAQuantidadePossivel(int count, int candidates, int expected)
+        {
+            for (int seed = 0; seed < 30; seed++)
+            {
+                var p = GhostAssignment.Pick(Ids(candidates), count, 100, new Random(seed));
+                Assert.Equal(expected, p.Count);
+                Assert.Equal(p.Count, p.Distinct().Count()); // ninguém duas vezes
+            }
+        }
+
+        [Fact]
+        public void Chance50_CadaVagaSorteadaSeparadamente()
+        {
+            int total = 0, runs = 2000;
+            for (int seed = 0; seed < runs; seed++) total += GhostAssignment.Pick(Ids(14), 10, 50, new Random(seed)).Count;
+            double media = total / (double)runs;
+            Assert.InRange(media, 4.6, 5.4); // ~5 de 10 vagas
+        }
+    }
+}

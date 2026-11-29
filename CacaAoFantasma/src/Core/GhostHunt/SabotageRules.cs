@@ -58,17 +58,24 @@ namespace CacaAoFantasma.Core.GhostHunt
         }
     }
 
-    /// <summary>Sorteio da função no host, só entre tripulantes COM o mod (sem o mod a pessoa não teria os botões).</summary>
+    /// <summary>
+    /// Sorteio da função no host, igual às funções do jogo: "quantidade" vagas, e CADA vaga sai com "chance" %.
+    /// Só entre tripulantes COM o mod (sem o mod a pessoa não teria os botões). Nunca repete jogador e nunca passa
+    /// do número de candidatos (ex.: 15 escolhidos numa sala com 9 tripulantes com mod = 9 fantasmas).
+    /// </summary>
     public static class GhostAssignment
     {
         public static List<byte> Pick(IReadOnlyList<byte> moddedCrewmates, int count, int chancePercent, Random rng)
         {
             var picked = new List<byte>();
             if (moddedCrewmates == null || moddedCrewmates.Count == 0 || count <= 0) return picked;
-            if (rng.Next(100) >= Math.Max(0, Math.Min(100, chancePercent))) return picked;
-            var pool = new List<byte>(moddedCrewmates);
-            while (picked.Count < count && pool.Count > 0)
+            int chance = Math.Max(0, Math.Min(100, chancePercent));
+            var pool = new List<byte>();
+            foreach (var id in moddedCrewmates) if (!pool.Contains(id)) pool.Add(id);
+            int slots = Math.Min(Math.Min(count, GhostSettings.MaxGhosts), pool.Count);
+            for (int slot = 0; slot < slots; slot++)
             {
+                if (chance < 100 && rng.Next(100) >= chance) continue;
                 int i = rng.Next(pool.Count);
                 picked.Add(pool[i]);
                 pool.RemoveAt(i);

@@ -1,4 +1,4 @@
-# Instalação — Caça ao Fantasma v1.0.0 (FusionCore, Android)
+# Instalação — Caça ao Fantasma v1.1.0 (FusionCore, Android)
 
 Criado por **ZAPZYN**. Plugin BepInEx compilado para o **BepInEx Fusion 6.0.0-fusion.621** que o FusionCore 0.045 traz.
 Mod independente: é só um arquivo, `CacaAoFantasma.dll`.
@@ -17,9 +17,13 @@ Mod independente: é só um arquivo, `CacaAoFantasma.dll`.
 6. Abra o Among Us pelo FusionCore.
 7. O **anfitrião** precisa ter o mod. Para receber a função, o jogador também precisa ter o mod.
 
+## Configurar no jogo
+Na sala de espera, o anfitrião abre **Definições do Jogo → Definições das Funções** e toca na aba roxa do fantasma
+(a última): quantidade (até 15), chance e tempos (até 35 s). Fica salvo automaticamente.
+
 ## Como verificar que carregou
 Arquivo: `/storage/emulated/0/FusionCore/com.innersloth.spacemafia/BepInEx/LogOutput.log` (feche o jogo antes de abrir).
-- `[Info   :Caça ao Fantasma] Caça ao Fantasma v1.0.0 carregado — criado por ZAPZYN.` — os 9 patches do Harmony foram aplicados.
+- `[Info   :Caça ao Fantasma] Caça ao Fantasma v1.1.0 carregado — criado por ZAPZYN.` — os 14 patches do Harmony foram aplicados.
 - Pode aparecer antes `[MonoMod/Android] ...` — é a correção da pasta de cache do Harmony no Android agindo.
 - **Não** deve haver `UnauthorizedAccessException` nem `'/data/.cache'`.
 - No jogo: ao criar a sala aparece no chat `OLÁ, SEJA BEM VINDO A ESSE MOD, APROVEITE, CRIADO POR ZAPZYN`.

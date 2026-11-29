@@ -1,7 +1,26 @@
 # CAÇA AO FANTASMA 👻 — criado por ZAPZYN
 
-Mod **independente** para Among Us: `CacaAoFantasma.dll` v1.0.0 (plugin BepInEx IL2CPP, id `dev.zapzyn.cacaaofantasma`).
+Mod **independente** para Among Us: `CacaAoFantasma.dll` v1.1.0 (plugin BepInEx IL2CPP, id `dev.zapzyn.cacaaofantasma`).
 Não depende de nenhum outro mod e não inclui nenhum outro mod. Alvo: **FusionCore (Android) 0.045**.
+
+## Aba "Caça ao Fantasma" (v1.1.0)
+Na sala de espera: **Definições do Jogo → Definições das Funções**, a última aba (ícone de fantasma, roxa).
+Feita com os mesmos modelos de aba/opção do menu do jogo. Só o **anfitrião** muda os valores (com − / +); quem tem o
+mod vê os valores do anfitrião; os valores ficam salvos na config dele.
+
+| Opção | Valores |
+|---|---|
+| Quantidade de Fantasmas | 0 a **15** (0 = desligada) |
+| Chance | 0% a 100%, de 10 em 10 (como no jogo: **cada vaga** sorteia a chance separadamente) |
+| Recarga: Piscar Luz / Sabotar / Portas / Sinalizar / Assombrar | 5 s a **35 s**, de 2,5 em 2,5 |
+| Duração: Piscar Luz / Assombrar | 2,5 s a **35 s**, de 2,5 em 2,5 |
+| Permitir Sabotar | Sim / Não |
+
+**Quantos fantasmas saem de verdade:** com chance 100%, sai **exatamente** a quantidade escolhida — desde que existam
+tripulantes com o mod suficientes. O Among Us tem no máximo 15 jogadores e sempre pelo menos 1 impostor, então numa sala
+cheia o máximo possível é **14** fantasmas (15 − impostores). Escolhendo 15 com 14 tripulantes com mod, os 14 viram
+fantasmas — sem erro e sem repetir ninguém. Quem não tem o mod nunca é sorteado (não teria os botões).
+Testado no sorteio: 15/15 → 15, 15/14 → 14, 15/12 → 12, 0 → nenhum, chance 50% em 10 vagas → ~5 em média.
 
 ## Como funciona
 - No começo da partida o **anfitrião** sorteia o Caça ao Fantasma entre os **tripulantes que têm o mod**
@@ -69,14 +88,15 @@ desconexões, teste num servidor próprio/privado.
 ## O que foi verificado aqui e o que NÃO foi
 Verificado (automático, `build/build.sh`):
 - Compila contra o BepInEx do FusionCore 0.045 e o interop do Among Us Android 2026.9.29 — **0 erros, 0 avisos**.
-- 80 testes de lógica × 2 runtimes: detecção de nomes, censura/bloqueio, 1 envio, duplicatas, recargas, bloqueio
+- 93 testes de lógica × 2 runtimes: detecção de nomes, censura/bloqueio, 1 envio, duplicatas, recargas, bloqueio
   permanente, nonce, sabotagens por mapa, sorteio só entre quem tem mod, boas-vindas sem duplicar (com/sem mod), criador.
-- 38 testes contra as DLLs reais: todos os 9 patches do Harmony (alvo existe, 1 sobrecarga, nomes/tipos dos
+- 58 testes contra as DLLs reais: todos os 14 patches do Harmony (alvo existe, 1 sobrecarga, nomes/tipos dos
   parâmetros), IDs das RPCs não colidem com as do jogo, valores de `SystemTypes`, métodos do jogo usados, ícones
   embutidos, versões de BepInEx/Il2CppInterop/HarmonyX/.NET iguais às do FusionCore, e a correção do Harmony/MonoMod no
   Android rodando o `AndroidSystem` real do MonoMod. Conferi que o teste reprova quando um parâmetro está errado.
 
 **Não verificado — depende de teste no celular** (não há Among Us/Android aqui):
+- A aba nova: posição ao lado das outras abas, rolagem até ela, o painel com as 10 opções (com rolagem) e os botões − / +.
 - Os botões aparecerem e ficarem bem posicionados; a janela de seleção (o menu do Metamorfo sendo aberto por um
   fantasma); o campo de chat capturando a mensagem.
 - O efeito visual do PISCAR LUZ (depende do jogo recalcular a luz a cada frame) e a lentidão do ASSOMBRAR.
@@ -86,13 +106,15 @@ Verificado (automático, `build/build.sh`):
 ### Roteiro de teste (2–4 celulares, sala privada)
 1. Todos com o mod. Anfitrião cria a sala → boas-vindas no chat dele; cada um que entra vê uma vez.
 2. Um jogador **sem** o mod entra → recebe a boas-vindas no chat ~3 s depois; ninguém vê duplicada.
-3. Inicie. No `LogOutput.log` do anfitrião: `Caça ao Fantasma: <nome>`. Esse jogador vê "Você é o CAÇA AO FANTASMA!".
-4. Mate o fantasma. Confira os 6 botões, recargas e mensagens de recusa (ex.: PORTAS longe de porta → "Nada por perto").
-5. FALAR → lista sem impostores → escolha → digite "o impostor é <nome>" → só o destinatário recebe.
+3. Abra Definições das Funções → aba roxa do fantasma; mude a quantidade (ex.: 3) e as recargas; feche e reabra:
+   os valores continuam. Num celular com o mod que não é o anfitrião, a aba mostra os mesmos valores, sem − / +.
+4. Inicie. No `LogOutput.log` do anfitrião aparece uma linha `Caça ao Fantasma: <nome>` por fantasma (com quantidade 3 e 3+ tripulantes com mod: 3 linhas). Esse jogador vê "Você é o CAÇA AO FANTASMA!".
+5. Mate o fantasma. Confira os 6 botões, recargas e mensagens de recusa (ex.: PORTAS longe de porta → "Nada por perto").
+6. FALAR → lista sem impostores → escolha → digite "o impostor é <nome>" → só o destinatário recebe.
    Numa 2ª partida, cite 2 impostores → nomes viram `*` e os botões ficam bloqueados.
-6. PISCAR LUZ → só o impostor (com mod) vê a luz piscar. ASSOMBRAR perto do impostor → ele fica lento.
-7. SABOTAR → só aparecem sabotagens do mapa; com uma ativa, a 2ª é recusada.
-8. Envie o `LogOutput.log` se algo falhar (procure por `Caça ao Fantasma`).
+7. PISCAR LUZ → só o impostor (com mod) vê a luz piscar. ASSOMBRAR perto do impostor → ele fica lento.
+8. SABOTAR → só aparecem sabotagens do mapa; com uma ativa, a 2ª é recusada.
+9. Envie o `LogOutput.log` se algo falhar (procure por `Caça ao Fantasma`).
 
 ## Compilar
 `build/build.sh` (precisa de .NET SDK 10 e runtime 6; acesso a nuget.org, nuget.bepinex.dev e raw.githubusercontent.com).

@@ -23,11 +23,12 @@ namespace CacaAoFantasma.GhostHunt
         Flicker = 217,       // host → impostor : luz piscando
         Haunt = 218,         // host → impostor : assombração
         BodyMarked = 219,    // host → tripulantes vivos: corpo sinalizado
+        Settings = 220,      // host → clientes com mod: valores da aba "Caça ao Fantasma"
     }
 
     internal static class GhostNet
     {
-        public const byte First = (byte)GhostRpc.Handshake, Last = (byte)GhostRpc.BodyMarked;
+        public const byte First = (byte)GhostRpc.Handshake, Last = (byte)GhostRpc.Settings;
 
         // ---------- quem tem o mod ----------
         private static readonly Dictionary<int, string> _modded = new Dictionary<int, string>();
@@ -48,6 +49,7 @@ namespace CacaAoFantasma.GhostHunt
         {
             _modded.Clear();
             HostHasMod = false;
+            HostSettings = null;
             _handshakeTries = 0;
             _nextHandshake = 0f;
         }
@@ -66,6 +68,41 @@ namespace CacaAoFantasma.GhostHunt
             var w = Start(GhostRpc.Handshake, c.HostId);
             w.Write(CacaAoFantasmaPlugin.Version);
             Finish(w);
+        }
+
+        // ---------- valores da aba (host → clientes) ----------
+        /// Valores recebidos do host (ordem de GhostSettings.All); null = ainda não recebeu.
+        public static float[] HostSettings;
+
+        /// Valor que a aba deve mostrar: no host, o da config; no cliente, o que o host enviou.
+        public static float? ShownSetting(Core.GhostHunt.GhostSettingId id)
+        {
+            var c = AmongUsClient.Instance;
+            if (c == null || c.AmHost || c.GameState == InnerNetClient.GameStates.NotJoined) return GhostConfig.Get(id);
+            var v = HostSettings;
+            return v != null && (int)id < v.Length ? v[(int)id] : (float?)null;
+        }
+
+        private static void WriteSettings(MessageWriter w)
+        {
+            var all = Core.GhostHunt.GhostSettings.All;
+            w.Write((byte)all.Length);
+            foreach (var d in all) w.Write(GhostConfig.Get(d.Id));
+        }
+
+        public static void SendSettingsTo(int clientId)
+        {
+            var w = Start(GhostRpc.Settings, clientId);
+            WriteSettings(w);
+            Finish(w);
+        }
+
+        /// Host: envia os valores atuais a todos os clientes com o mod (só por RPC direcionada).
+        public static void BroadcastSettings()
+        {
+            var c = AmongUsClient.Instance;
+            if (c == null || !c.AmHost || PlayerControl.LocalPlayer == null) return;
+            foreach (var id in new List<int>(_modded.Keys)) SendSettingsTo(id);
         }
 
         // ---------- envio ----------
@@ -110,6 +147,7 @@ namespace CacaAoFantasma.GhostHunt
                     var ack = Start(GhostRpc.HandshakeAck, sender.OwnerId);
                     ack.Write(CacaAoFantasmaPlugin.Version);
                     Finish(ack);
+                    SendSettingsTo(sender.OwnerId);
                     return;
                 case GhostRpc.HandshakeAck:
                     if (fromHost) { HostHasMod = true; CacaAoFantasmaPlugin.Logger.LogInfo($"Host tem o mod (v{r.ReadString()})."); }
@@ -136,6 +174,14 @@ namespace CacaAoFantasma.GhostHunt
                 case GhostRpc.Flicker: GhostLocal.OnFlicker(r.ReadSingle()); break;
                 case GhostRpc.Haunt: GhostLocal.OnHaunt(r.ReadSingle(), r.ReadSingle()); break;
                 case GhostRpc.BodyMarked: GhostLocal.OnBodyMarked(r.ReadByte(), r.ReadByte()); break;
+                case GhostRpc.Settings:
+                {
+                    int n = r.ReadByte();
+                    var values = new float[n];
+                    for (int i = 0; i < n; i++) values[i] = r.ReadSingle();
+                    HostSettings = values;
+                    break;
+                }
             }
         }
     }

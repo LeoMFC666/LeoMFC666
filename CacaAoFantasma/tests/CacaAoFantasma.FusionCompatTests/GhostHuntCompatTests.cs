@@ -22,6 +22,8 @@ namespace CacaAoFantasma.FusionCompatTests
             "CacaAoFantasma.GhostHunt.HandleRpcPatch", "CacaAoFantasma.GhostHunt.LightRadiusPatch", "CacaAoFantasma.GhostHunt.PickerBeginPatch",
             "CacaAoFantasma.GhostHunt.SpiritChatSendPatch", "CacaAoFantasma.GhostHunt.HudUpdatePatch", "CacaAoFantasma.GhostHunt.GameJoinedPatch",
             "CacaAoFantasma.GhostHunt.PlayerJoinedPatch", "CacaAoFantasma.GhostHunt.PlayerLeftPatch", "CacaAoFantasma.GhostHunt.WelcomeDedupePatch",
+            "CacaAoFantasma.GhostHunt.RolesMenuOpenPatch", "CacaAoFantasma.GhostHunt.RolesMenuChangeTabPatch", "CacaAoFantasma.GhostHunt.RolesMenuChancesTabPatch",
+            "CacaAoFantasma.GhostHunt.RolesMenuClosePatch", "CacaAoFantasma.GhostHunt.RolesMenuUpdatePatch",
         }.Select(s => new object[] { s });
 
         /// Mesmo critério do teste do CacaAoFantasma, para Prefix e Postfix: 1 sobrecarga no alvo (na classe ou na base
@@ -63,9 +65,9 @@ namespace CacaAoFantasma.FusionCompatTests
             var game = _f.D("RpcCalls").GetFields(BindingFlags.Public | BindingFlags.Static).Select(f => Convert.ToInt32(f.GetRawConstantValue())).ToHashSet();
             var mod = _f.Plugin.GetType("CacaAoFantasma.GhostHunt.GhostRpc", true)!.GetFields(BindingFlags.Public | BindingFlags.Static)
                 .Select(f => Convert.ToInt32(f.GetRawConstantValue())).ToList();
-            Assert.Equal(10, mod.Count);
+            Assert.Equal(11, mod.Count);
             Assert.Empty(mod.Intersect(game));
-            Assert.All(mod, v => Assert.InRange(v, 210, 219));
+            Assert.All(mod, v => Assert.InRange(v, 210, 220));
             Assert.Equal(13, Convert.ToInt32(_f.D("RpcCalls").GetField("SendChat")!.GetRawConstantValue())); // chat usado com clientes sem mod
         }
 
@@ -95,11 +97,34 @@ namespace CacaAoFantasma.FusionCompatTests
             Assert.NotEmpty(_f.T(type).GetMethods(All).Where(m => m.Name == method));
         }
 
+        /// Modelos e campos do menu de funções do jogo que a aba "Caça ao Fantasma" usa.
+        [Theory]
+        [InlineData("roleSettingsTabButtonOrigin")] [InlineData("roleSettingsTabParent")] [InlineData("numberOptionOrigin")]
+        [InlineData("checkboxOrigin")] [InlineData("AdvancedRolesSettings")] [InlineData("RoleChancesSettings")]
+        [InlineData("advancedSettingChildren")] [InlineData("currentTabButton")] [InlineData("roleTabsScroller")] [InlineData("scrollBar")]
+        [InlineData("Y_ADVANCED_OFFSET")] [InlineData("X_ADVANCED_START")] [InlineData("Y_ADVANCED_START")] [InlineData("MASK_LAYER")]
+        public void MenuDeFuncoes_TemOsCamposUsados(string prop)
+        {
+            Assert.NotNull(_f.T("RolesSettingsMenu").GetProperty(prop, BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic));
+        }
+
         [Fact]
-        public void Versao_1_0_0()
+        public void ConstantesDoMenu_SaoEstaticasComValorNoJogo()
+        {
+            // No GameLibs (fonte do interop) os campos de geometria existem como estáticos: conferimos que não são de instância.
+            var t = _f.D("RolesSettingsMenu");
+            foreach (var n in new[] { "Y_ADVANCED_OFFSET", "X_ADVANCED_START", "Y_ADVANCED_START", "MASK_LAYER" })
+            {
+                var f = t.GetField(n, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+                Assert.True(f != null, n + " não é estático no jogo");
+            }
+        }
+
+        [Fact]
+        public void Versao_1_1_0()
         {
             var plugin = _f.Plugin.GetType("CacaAoFantasma.CacaAoFantasmaPlugin", true)!;
-            Assert.Equal("1.0.0", plugin.GetField("Version")!.GetRawConstantValue());
+            Assert.Equal("1.1.0", plugin.GetField("Version")!.GetRawConstantValue());
         }
     }
 }

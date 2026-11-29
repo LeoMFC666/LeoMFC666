@@ -14,7 +14,7 @@ namespace CacaAoFantasma
         public const string Id = "dev.zapzyn.cacaaofantasma";
         public const string Name = "Caça ao Fantasma";
         public const string Creator = "ZAPZYN";
-        public const string Version = "1.0.0";
+        public const string Version = "1.1.0";
 
         internal static BepInEx.Logging.ManualLogSource Logger;
 
